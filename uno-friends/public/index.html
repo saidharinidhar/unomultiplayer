@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0878c9">
+  <title>UNO FRIENDS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">U</span><div><b>UNO FRIENDS</b><small>PLAY TOGETHER · WIN TOGETHER</small></div></div>
+      <div class="online"><i></i> ONLINE MULTIPLAYER</div>
+    </header>
+
+    <section id="home" class="panel home-panel">
+      <div class="hero">
+        <div class="hero-copy"><span class="eyebrow">THE CLASSIC CARD BATTLE</span><h1>Play with<br><em>your friends.</em></h1><p>Create a private room, share your code and let the fun begin.</p></div>
+        <div class="hero-cards" aria-hidden="true"><div class="mini-card red">7</div><div class="mini-card yellow">＋2</div><div class="mini-card blue">↻</div><div class="mini-card green">3</div></div>
+      </div>
+      <div class="entry-grid">
+        <form id="createForm" class="entry-card">
+          <div class="entry-icon">＋</div><h2>Create a room</h2><p>Be the host and invite up to 9 friends.</p>
+          <label for="createName">Your nickname</label><input id="createName" maxlength="16" placeholder="Enter your name" required>
+          <button class="btn primary" type="submit">CREATE ROOM</button>
+        </form>
+        <form id="joinForm" class="entry-card">
+          <div class="entry-icon">⇥</div><h2>Join a room</h2><p>Enter the 5-digit room code from your friend.</p>
+          <label for="joinName">Your nickname</label><input id="joinName" maxlength="16" placeholder="Enter your name" required>
+          <label for="roomCode">Room ID</label><input id="roomCode" class="room-input" inputmode="numeric" maxlength="5" placeholder="12345" required>
+          <button class="btn secondary" type="submit">JOIN ROOM</button>
+        </form>
+      </div>
+      <p class="fineprint">2–10 players · Free private rooms · Works on phones and computers</p>
+    </section>
+
+    <section id="lobby" class="panel lobby-panel hidden">
+      <div class="lobby-head"><div><span class="eyebrow">PRIVATE GAME ROOM</span><h1>Waiting room</h1></div><button id="leaveLobby" class="btn ghost">LEAVE</button></div>
+      <div class="room-code-box"><div><small>SHARE THIS ROOM ID WITH FRIENDS</small><strong id="roomCodeDisplay">-----</strong></div><button id="copyCode" class="btn primary small">COPY CODE</button></div>
+      <h3>Players <span id="playerCount">0/10</span></h3>
+      <div id="lobbyPlayers" class="player-list"></div>
+      <div id="hostArea" class="host-area hidden"><button id="startGame" class="btn primary big">START GAME</button><small>Only the room creator can start. At least 2 players required.</small></div>
+      <p id="lobbyHint" class="status-text">Share your code and wait for friends to join.</p>
+    </section>
+
+    <section id="game" class="panel game-panel hidden">
+      <div class="game-head"><div><span class="eyebrow">UNO FRIENDS TABLE</span><h1>Game on!</h1></div><div class="game-actions"><span id="turnPill" class="turn-pill">Waiting…</span><button id="leaveGame" class="btn ghost">EXIT</button></div></div>
+      <div id="opponents" class="opponents"></div>
+      <div class="table-area">
+        <div class="deck-stack"><button id="drawButton" class="deck-card"><span>UNO</span><small>DRAW</small></button><small>DRAW PILE</small></div>
+        <div class="discard-area"><div id="topCard" class="playing-card"><b>UNO</b></div><small>TOP CARD</small></div>
+        <div class="direction-indicator" id="direction">↻</div>
+      </div>
+      <div class="game-message" id="gameMessage">Your game is ready.</div>
+      <div class="hand-head"><h3>Your cards <span id="handCount">0</span></h3><button id="unoButton" class="btn uno-btn">UNO!</button></div>
+      <div id="hand" class="hand"></div>
+      <div id="colorPicker" class="color-picker hidden"><b>Choose a colour</b><div><button data-color="red" class="color-dot red"></button><button data-color="yellow" class="color-dot yellow"></button><button data-color="green" class="color-dot green"></button><button data-color="blue" class="color-dot blue"></button></div></div>
+      <div id="winnerBanner" class="winner-banner hidden"></div>
+    </section>
+    <div id="toast" class="toast hidden"></div>
+    <footer>UNO FRIENDS <span>·</span> A fan-made multiplayer card game</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
